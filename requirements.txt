@@ -1,0 +1,11 @@
+streamlit
+langchain
+langchain-community
+langchain-chroma
+pypdf
+sentence-transformers
+chromadb
+gTTS
+SpeechRecognition
+pyaudio
+ollama
