@@ -8,6 +8,11 @@ A local, zero-cost RAG (Retrieval-Augmented Generation) application that embodie
 - **Voice Interaction**: Speak your question and hear the response.
 - **Privacy First**: Runs 100% locally using Ollama and ChromaDB.
 
+## Visuals
+
+### Bilingual Interface (Odia Mode)
+![Odia Interface](docs/images/odia_ui.png)
+
 ## Prerequisites
 - **Python 3.10+**
 - **Ollama**: Installed and running (macOS/Linux/Windows).
