@@ -1,6 +1,12 @@
 import streamlit as st
+import os
 import base64
 from rag_engine import get_rag_chain
+
+# --- API Key Handling for Streamlit Cloud ---
+# Ensure OPENAI_API_KEY is set in environment for LangChain/OpenAI to find
+if "OPENAI_API_KEY" not in os.environ and "OPENAI_API_KEY" in st.secrets:
+    os.environ["OPENAI_API_KEY"] = st.secrets["OPENAI_API_KEY"]
 
 # Offline fallback for transliteration
 try:
