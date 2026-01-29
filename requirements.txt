@@ -9,3 +9,6 @@ gTTS
 SpeechRecognition
 pyaudio
 ollama
+indic-transliteration
+langchain-openai
+python-dotenv

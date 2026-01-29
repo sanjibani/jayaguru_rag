@@ -44,6 +44,39 @@ A local, zero-cost RAG (Retrieval-Augmented Generation) application that embodie
     - Open the URL shown (usually `http://localhost:8501`).
     - Type or Click "Record Question" in the sidebar.
 
+## Technical Architecture
+
+The application uses a **Retrieval-Augmented Generation (RAG)** architecture powered by the OpenAI stack.
+
+### System Flow
+1.  **Ingestion**: 
+    - Documents (PDF/TXT) are loaded and split into chunks using `RecursiveCharacterTextSplitter`.
+    - Chunks are embedded using **OpenAI `text-embedding-3-small`**.
+    - Embeddings are stored locally in **ChromaDB**.
+2.  **Retrieval**:
+    - User query is embedded using the same model.
+    - Top 5 relevant chunks are retrieved via semantic search.
+3.  **Generation**:
+    - Retrieved context + User Query + Persona Instructions are packed into a prompt.
+    - **OpenAI `gpt-4o-mini`** generates the response in the requested language (English/Odia).
+
+---
+
+## Model Selection & Rationale
+
+### Current Stack (Cost-Efficient High Performance)
+*   **Inference Model:** `gpt-4o-mini`
+    *   **Why:** It offers an unbeatable balance of speed, intelligence, and cost ($0.15/1M tokens). It handles multilingual tasks (like Odia script) significantly better than local models (Llama 2, Gemma) and legacy cheap models (GPT-3.5).
+*   **Embeddings:** `text-embedding-3-small`
+    *   **Why:** Far superior semantic understanding compared to local `SentenceTransformers`, ensuring better retrieval of relevant spiritual concepts.
+
+### "No Cost Constraints" Alternatives
+If budget were unlimited, we could upgrade to:
+*   **Inference:** `gpt-4o` (or `Claude 3.5 Sonnet`)
+    *   **Benefit:** Deeper nuance in spiritual interpretation and even more flawless Odia grammar/syntax.
+*   **Embeddings:** `text-embedding-3-large`
+    *   **Benefit:** Higher dimensional embeddings for capturing subtle semantic relationships in complex philosophical texts.
+
 ## Customization
-- **Model**: Edit `rag_engine.py` to change `LLM_MODEL` (e.g., to `gemma` or `mistral`).
+- **Model**: Edit `rag_engine.py` to change `LLM_MODEL`.
 - **Prompt**: Edit the system prompt in `rag_engine.py` to refine the persona.

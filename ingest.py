@@ -3,15 +3,15 @@ import glob
 from typing import List
 from langchain_community.document_loaders import PyPDFLoader, TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from langchain_community.embeddings import SentenceTransformerEmbeddings
+from langchain_openai import OpenAIEmbeddings
 from langchain_chroma import Chroma
 from langchain_core.documents import Document
+from dotenv import load_dotenv
+
+load_dotenv()
 
 DATA_DIR = "data"
 DB_DIR = "vectorstore"
-
-# Use a multilingual model for English, Bengali, and Odia
-EMBEDDING_MODEL_NAME = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
 
 def load_documents() -> List[Document]:
     documents = []
@@ -64,7 +64,7 @@ def main():
     print(f"Created {len(chunks)} chunks.")
 
     print("Generating embeddings and storing in ChromaDB...")
-    embedding_function = SentenceTransformerEmbeddings(model_name=EMBEDDING_MODEL_NAME)
+    embedding_function = OpenAIEmbeddings(model="text-embedding-3-small")
     
     Chroma.from_documents(
         documents=chunks,
