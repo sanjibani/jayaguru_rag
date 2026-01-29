@@ -49,21 +49,47 @@ A local, zero-cost RAG (Retrieval-Augmented Generation) application that embodie
     - Open the URL shown (usually `http://localhost:8501`).
     - Type or Click "Record Question" in the sidebar.
 
-## Technical Architecture
+## Technical Implementation
 
-The application uses a **Retrieval-Augmented Generation (RAG)** architecture powered by the OpenAI stack.
+### System Architecture
+The application is a **Retrieval-Augmented Generation (RAG)** chatbot built with a Python-centric stack, powered by the OpenAI ecosystem.
 
-### System Flow
-1.  **Ingestion**: 
-    - Documents (PDF/TXT) are loaded and split into chunks using `RecursiveCharacterTextSplitter`.
-    - Chunks are embedded using **OpenAI `text-embedding-3-small`**.
-    - Embeddings are stored locally in **ChromaDB**.
-2.  **Retrieval**:
-    - User query is embedded using the same model.
-    - Top 5 relevant chunks are retrieved via semantic search.
-3.  **Generation**:
-    - Retrieved context + User Query + Persona Instructions are packed into a prompt.
-    - **OpenAI `gpt-4o-mini`** generates the response in the requested language (English/Odia).
+```mermaid
+graph TD
+    User[User] <--> UI[Streamlit Frontend (app.py)]
+    UI --> Transliteration[Indic Transliteration]
+    UI --> RAG[RAG Logic (rag_engine.py)]
+    RAG --> Retrieve[Vector Retrieval (ChromaDB)]
+    RAG --> LLM[Cloud LLM (OpenAI gpt-4o-mini)]
+    Retrieve <.. Ingest[Data Ingestion (ingest.py)]
+    Ingest <-- Docs[PDF/Text Documents]
+```
+
+### Component Breakdown
+1.  **Frontend (`app.py`)**:
+    -   **Streamlit**: Handles UI, session state, and layout.
+    -   **Bilingual Logic**: Dynamically switches UI labels between English and Odia.
+    -   **Transliteration**: Uses `indic-transliteration` to convert Roman input ("namaskara") to Odia script ("ନମସ୍କାର").
+
+2.  **RAG Engine (`rag_engine.py`)**:
+    -   **Intelligence**: Orchestration via LangChain.
+    -   **Inference**: Uses **OpenAI `gpt-4o-mini`** for high-speed, accurate multilingual generation.
+    -   **Prompts**: Specialized strict prompts to enforce Odia script output.
+
+3.  **Data Ingestion (`ingest.py`)**:
+    -   **Embedding**: Uses **OpenAI `text-embedding-3-small`** to vectorize Thakur Nigamananda's writings.
+    -   **Storage**: **ChromaDB** stores embeddings locally for fast retrieval.
+
+---
+
+## Product Flow (User Journey)
+
+### 📥 Message Cycle (Odia Mode)
+1.  **User Input:** User types `namaskara` in the chat box (using standard English keyboard).
+2.  **Transliteration:** The app detects "Odia Mode" and instantly converts `namaskara` -> `ନମସ୍କାର` (Odia Script).
+3.  **Retrieval:** The system searches the vector database using `text-embedding-3-small` to find relevant spiritual context (handling semantic matching across languages).
+4.  **Generation:** `gpt-4o-mini` receives the context + user question + strict instructions to "Answer ONLY in Odia".
+5.  **Output:** The user sees a fluent, spiritually aligned response from "Swami" in Odia script.
 
 ---
 
