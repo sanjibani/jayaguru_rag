@@ -390,11 +390,16 @@ if not st.session_state.messages:
 
 # --- RAG Setup ---
 @st.cache_resource
-def load_chain(lang):
-    return get_rag_chain(language=lang)
+def load_chain(lang, api_key=None):
+    return get_rag_chain(language=lang, openai_api_key=api_key)
 
 try:
-    chain = load_chain(st.session_state.language)
+    # Retrieve API Key from Secrets or Env
+    api_key = os.environ.get("OPENAI_API_KEY")
+    if not api_key and "OPENAI_API_KEY" in st.secrets:
+        api_key = st.secrets["OPENAI_API_KEY"]
+
+    chain = load_chain(st.session_state.language, api_key)
 except Exception as e:
     st.error(f"Error loading RAG chain: {e}")
     chain = None

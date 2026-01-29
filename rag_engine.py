@@ -46,26 +46,35 @@ Instructions:
 Answer in Odia:
 """
 
-def get_rag_chain(language="english"):
+def get_rag_chain(language="english", openai_api_key=None):
     """
     Creates a RAG chain for the spiritual chatbot.
     
     Args:
         language: "english" or "odia" - determines the response language
+        openai_api_key: Optional API key override
     
     Returns:
         A LangChain runnable chain
     """
     # 1. Load Vector Store (with OpenAI Embeddings)
-    embedding_function = OpenAIEmbeddings(model="text-embedding-3-small")
+    embedding_params = {"model": "text-embedding-3-small"}
+    if openai_api_key:
+        embedding_params["api_key"] = openai_api_key
+        
+    embedding_function = OpenAIEmbeddings(**embedding_params)
     vectorstore = Chroma(persist_directory=DB_DIR, embedding_function=embedding_function)
     retriever = vectorstore.as_retriever(search_kwargs={"k": 5})
 
     # 2. Setup LLM (OpenAI gpt-4o-mini)
-    llm = ChatOpenAI(
-        model="gpt-4o-mini",
-        temperature=0.3
-    )
+    llm_params = {
+        "model": "gpt-4o-mini",
+        "temperature": 0.3
+    }
+    if openai_api_key:
+        llm_params["api_key"] = openai_api_key
+        
+    llm = ChatOpenAI(**llm_params)
 
     # 3. Select Prompt based on language
     if language == "odia":
