@@ -26,4 +26,3 @@
 1. **Start Ollama** (if not already running): `ollama serve`
 2. **Run the app**: `streamlit run app.py`
 3. **Access**: Open browser to `http://localhost:8501`
-

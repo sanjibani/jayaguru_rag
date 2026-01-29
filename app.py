@@ -1,8 +1,5 @@
 import streamlit as st
-import os
 import base64
-from io import BytesIO
-import time
 from rag_engine import get_rag_chain
 
 # Offline fallback for transliteration
