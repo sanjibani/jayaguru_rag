@@ -2,13 +2,8 @@ streamlit
 langchain
 langchain-community
 langchain-chroma
-pypdf
-sentence-transformers
-chromadb
-gTTS
-SpeechRecognition
-pyaudio
-ollama
-indic-transliteration
 langchain-openai
+pypdf
+chromadb
+indic-transliteration
 python-dotenv
